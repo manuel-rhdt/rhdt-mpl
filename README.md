@@ -8,10 +8,11 @@ twelve colormaps, hummingbird palettes and OKLab color helpers.
 ## Install
 
 ```
-pip install "rhdt-mpl[math] @ git+https://github.com/manuel-rhdt/rhdt-mpl"
+pip install "rhdt-mpl[math]"
 ```
 
-Python 3.12 or newer. `[math]` adds math (`$...$`) in labels.
+Python 3.12 or newer. `[math]` adds math (`$...$`) in labels; `umbruch` and `umbruch-matplotlib`
+come with it, and the PDF is rendered by the umbruch engine the wheel carries.
 
 ## Use
 

@@ -7,12 +7,27 @@ twelve colormaps, hummingbird palettes and OKLab color helpers.
 
 ## Install
 
-```
-pip install "rhdt-mpl[math]"
+The package is not on PyPI; install it from this repository:
+
+```shell
+pip install "rhdt-mpl[math] @ git+https://github.com/manuel-rhdt/rhdt-mpl"
 ```
 
-Python 3.12 or newer. `[math]` adds math (`$...$`) in labels; `umbruch` and `umbruch-matplotlib`
-come with it, and the PDF is rendered by the umbruch engine the wheel carries.
+`[math]` adds math (`$...$`) in labels. `umbruch-matplotlib` and the `umbruch` engine it carries do
+come from PyPI, so the install needs both git and PyPI access. Pin a commit for reproducible figures
+(`@git+https://github.com/manuel-rhdt/rhdt-mpl@<sha>`), and `rhdt-mpl @ main` is what an unpinned
+install gets.
+
+For working on the package itself:
+
+```shell
+git clone https://github.com/manuel-rhdt/rhdt-mpl
+cd rhdt-mpl
+pip install -e ".[math]"        # or: uv pip install -e ".[math]"
+```
+
+Python 3.12 or newer, and Matplotlib 3.9 or newer (the floor of umbruch-matplotlib). The tests need
+`pytest` and `pdffonts` from poppler: `pip install pytest && python -m pytest tests`.
 
 ## Use
 

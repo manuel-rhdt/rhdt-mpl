@@ -114,3 +114,8 @@ python -m pytest tests
 
 Hummingbird colors: Beltran, Shultz & Parra, [Dryad](https://doi.org/10.5061/dryad.02v6wwq8w). Fonts (Fira Sans, Fira Mono, Fira Math, Noto Serif): SIL Open Font
 License 1.1, see `src/rhdt_mpl/fonts/`.
+
+## License
+
+MIT, see `LICENSE`. The bundled fonts are SIL Open Font License 1.1, see
+`src/rhdt_mpl/fonts/`.

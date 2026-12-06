@@ -23,10 +23,12 @@ from .palettes import (PALETTES, NATIVE_SPACE, DEFAULT_PALETTE, DEFAULT_CYCLE, O
                        named_colors, wide_css, WIDE, SOURCES, PARTNERS)
 
 __all__ = ["use", "set_palette", "set_cycle", "cycle", "register_colors", "named_colors", "wide_css", "from_srgb", "colorspace", "NATIVE_SPACE", "SOURCES", "PARTNERS", "palette", "panel_labels", "PALETTES", "font_dir",
-           "TWO_COLUMN", "oklab"]
+           "ONE_COLUMN", "TWO_COLUMN", "figsize", "oklab"]
 
 BACKEND = "module://umbruch_matplotlib"
-TWO_COLUMN = 510 / 72   # figure width in inches used for the ML-PWS paper figures
+ONE_COLUMN = 246 / 72   # figure widths in inches: REVTeX column and text width
+TWO_COLUMN = 510 / 72
+_PRESETS = {1: (ONE_COLUMN, 0.70), 2: (TWO_COLUMN, 0.40)}   # width, default height / width
 DEFAULT_CMAP = "ok_orchid"
 DEFAULT_COLOR_SPACE = "display-p3"
 MATH_FONT = "Fira Math"   # needs a backend with config.math_font
@@ -34,6 +36,12 @@ MATH_FONT = "Fira Math"   # needs a backend with config.math_font
 _here = resources.files(__package__)
 font_dir = os.fspath(_here / "fonts")
 _style = os.fspath(_here / "rhdt.mplstyle")
+
+
+def figsize(columns=1, height=None):
+    """``(width, height)`` in inches for a one- or two-column figure; *height* in inches overrides the default."""
+    width, aspect = _PRESETS[columns]
+    return width, width * aspect if height is None else height
 
 
 def palette(name, names=None):

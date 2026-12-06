@@ -45,6 +45,16 @@ rhdt_mpl.panel_labels(axs)                        # bold a, b, ...
 fig.savefig("fig.pdf")
 ```
 
+## Sizes
+
+```python
+plt.subplots(figsize=rhdt_mpl.figsize(1))                # one column (default), 246 pt wide
+plt.subplots(1, 2, figsize=rhdt_mpl.figsize(2))          # two columns, 510 pt wide
+plt.subplots(2, 2, figsize=rhdt_mpl.figsize(2, height=5))
+```
+
+Saved pages have exactly this size; constrained layout fits the labels inside.
+
 ## Palettes
 
 <img src="docs/colors.svg" alt="Palettes, cycles, named colors" width="100%">

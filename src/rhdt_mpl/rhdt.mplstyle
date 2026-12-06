@@ -12,11 +12,11 @@ ytick.labelsize: 8
 legend.fontsize: 8
 
 # Figure: two-column width of the ML-PWS figures is 510 pt (see rhdt_mpl.TWO_COLUMN)
-figure.figsize: 4.0, 2.8
+figure.figsize: 3.4167, 2.3917   # one column, see rhdt_mpl.figsize
 figure.dpi: 150
 figure.constrained_layout.use: True
 savefig.dpi: 300
-savefig.bbox: tight
+savefig.bbox: standard   # keep the page at exactly figure.figsize
 
 # Axes: Matplotlib defaults (full box, black, outward ticks), grid off but styled
 axes.linewidth: 0.8
